@@ -65,7 +65,6 @@ visual-expectations-eyetracking-eeg/
 
 ---
 
-## Privacy & Anonymization Notes
+## Ethics Statement
 
-- Raw unaggregated MATLAB/EEG/ET exports, unused right-eye (`reye`) files, participant logbooks, and all demographic/session columns (`date`, `start_time`, `gender`, `yob`) have been stripped.
-- Only anonymized left-eye and EEG clean datasets required to reproduce the manuscript analyses and figures are included.
+The experimental protocol was approved by the Institutional Review Board at Bar-Ilan University (approval number 100325505). All participants provided written informed consent prior to participation, and all data shared in this repository are fully anonymized.
