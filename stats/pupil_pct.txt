@@ -1,0 +1,60 @@
+Model Results: pupil_pct 
+Generated: 2026-10-06 11:43 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: pupil_pct ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 11506.7
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.8718 -0.5982 -0.0332  0.5562  5.5357 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  2.196   1.482   
+ Residual             78.802   8.877   
+Number of obs: 1594, groups:  PID, 28
+
+Fixed effects:
+                  Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)           0.55       0.71  290.81    0.78    0.437    
+typeuncued_switch     2.03       0.54 1561.59    3.76   <2e-16 ***
+typecued_switch       1.38       0.55 1565.69    2.53    0.011 *  
+sn_n                 -0.41       0.27 1574.34   -1.53    0.126    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.366              
+typcd_swtch -0.364  0.483       
+sn_n        -0.745 -0.008 -0.006
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 556
+ uncued_switch 528
+   cued_switch 510
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean   SE    df lower.CL upper.CL
+     no_switch  -0.26 0.47 62.13    -1.21     0.68
+ uncued_switch   1.77 0.48 66.46     0.81     2.73
+   cued_switch   1.12 0.49 69.53     0.15     2.09
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate   SE      df t.value p.value
+   no_switch - uncued_switch    -2.03 0.54 1561.59   -3.76   0.001
+     no_switch - cued_switch    -1.38 0.55 1565.69   -2.53   0.031
+ uncued_switch - cued_switch     0.65 0.55 1564.18    1.18   0.466

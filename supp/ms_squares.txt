@@ -1,0 +1,64 @@
+Model Results: ms_squares 
+Generated: 2026-08-31 12:48 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: msRT ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 5929.6
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.78522 -0.75359  0.07415  0.72053  2.41861 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  3509     59.24  
+ Residual             10470    102.32  
+Number of obs: 490, groups:  PID, 13
+
+Fixed effects:
+                Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)      460.059     21.741  31.272  21.161   <2e-16 ***
+typecued_switch  -28.218     11.736 474.612  -2.404   0.0166 *  
+typeno_switch    -14.452     11.273 475.014  -1.282   0.2005    
+sn_n              -5.027      5.627 476.521  -0.893   0.3722    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Correlation of Fixed Effects:
+            (Intr) typcd_ typn_s
+typcd_swtch -0.287              
+typen_swtch -0.304  0.526       
+sn_n        -0.525  0.025  0.032
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+        type   N
+      switch 152
+ cued_switch 154
+   no_switch 184
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+        type emmean    SE    df lower.CL upper.CL
+      switch 450.05 18.50 16.57   410.94   489.15
+ cued_switch 421.83 18.44 16.38   382.81   460.85
+   no_switch 435.59 18.12 15.29   397.03   474.16
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+ contrast                estimate   SE  df t.ratio p.value
+ switch - cued_switch        28.2 11.7 475   2.404  0.0437
+ switch - no_switch          14.5 11.3 475   1.282  0.4061
+ cued_switch - no_switch    -13.8 11.2 475  -1.228  0.4375
+
+Degrees-of-freedom method: satterthwaite 
+P value adjustment: tukey method for comparing a family of 3 estimates 

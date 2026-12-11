@@ -1,0 +1,60 @@
+Model Results: ms_early 
+Generated: 2026-09-27 07:24 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: msRT ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 4440.9
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.31633 -0.70637 -0.08561  0.75492  2.66475 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  305.9   17.49   
+ Residual             3267.9   57.17   
+Number of obs: 407, groups:  PID, 13
+
+Fixed effects:
+                  Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)         307.49       9.70  85.69   31.71   <2e-16 ***
+typeuncued_switch     9.51       6.97 397.16    1.36    0.173    
+typecued_switch      -9.31       6.86 394.79   -1.36    0.176    
+sn_n                  0.59       3.44 399.32    0.17    0.863    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.303              
+typcd_swtch -0.304  0.446       
+sn_n        -0.718 -0.020 -0.018
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 158
+ uncued_switch 122
+   cued_switch 127
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean   SE    df lower.CL upper.CL
+     no_switch 308.69 6.75 23.41   294.75   322.64
+ uncued_switch 318.20 7.16 29.84   303.58   332.82
+   cued_switch 299.39 7.10 28.72   284.86   313.92
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate   SE     df t.value p.value
+   no_switch - uncued_switch    -9.51 6.97 397.16   -1.36   0.361
+     no_switch - cued_switch     9.31 6.86 394.79    1.36   0.365
+ uncued_switch - cued_switch    18.81 7.28 393.74    2.59   0.027

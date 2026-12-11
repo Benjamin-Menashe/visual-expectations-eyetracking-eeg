@@ -1,0 +1,60 @@
+Model Results: msbkRT 
+Generated: 2026-12-08 07:34 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: msbkRT ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 16259.1
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.64115 -0.76270 -0.00142  0.73497  2.69054 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  3242     56.94  
+ Residual             10481    102.38  
+Number of obs: 1340, groups:  PID, 29
+
+Fixed effects:
+                  Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)         413.77      13.57   64.20   30.49   <2e-16 ***
+typeuncued_switch    21.84       6.96 1310.83    3.14    0.002 ** 
+typecued_switch      -2.63       6.82 1310.03   -0.39    0.700    
+sn_n                 -4.66       3.41 1310.29   -1.37    0.172    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.242              
+typcd_swtch -0.253  0.499       
+sn_n        -0.509 -0.015 -0.008
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 449
+ uncued_switch 430
+   cued_switch 461
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean    SE    df lower.CL upper.CL
+     no_switch 404.31 11.68 35.46   380.61   428.01
+ uncued_switch 426.15 11.73 36.10   402.36   449.94
+   cued_switch 401.68 11.64 34.96   378.06   425.30
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate   SE      df t.value p.value
+   no_switch - uncued_switch   -21.84 6.96 1310.83   -3.14   0.005
+     no_switch - cued_switch     2.63 6.82 1310.03    0.39   0.921
+ uncued_switch - cued_switch    24.47 6.89 1309.70    3.55   0.001

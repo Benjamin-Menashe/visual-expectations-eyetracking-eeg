@@ -1,0 +1,73 @@
+Model Results: P300_amp_by_msRT
+Generated: 2026-10-08 08:35 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: p300_amp_z ~ msRT_z * type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 1327.6
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.9537 -0.6672 -0.0419  0.6458  3.3784 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept) 0.09383  0.3063  
+ Residual             0.92430  0.9614  
+Number of obs: 466, groups:  PID, 19
+
+Fixed effects:
+               Estimate Std. Error         df t value Pr(>|t|)  
+(Intercept)    0.087429   0.146902 108.413267   0.595   0.5530  
+msRT_z         0.006508   0.051696 371.606936   0.126   0.8999  
+type1         -0.001265   0.062601 448.053098  -0.020   0.9839  
+type2          0.169683   0.066178 449.182834   2.564   0.0107 *
+sn_n          -0.025435   0.059125 453.422703  -0.430   0.6673  
+msRT_z:type1   0.036792   0.065007 457.996198   0.566   0.5717  
+msRT_z:type2  -0.067180   0.068575 455.314384  -0.980   0.3278  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) msRT_z type1  type2  sn_n   mRT_:1
+msRT_z      -0.065                                   
+type1       -0.040  0.016                            
+type2        0.038 -0.061 -0.519                     
+sn_n        -0.813  0.066  0.028 -0.010              
+msRT_z:typ1 -0.015  0.012 -0.012  0.039 -0.007       
+msRT_z:typ2 -0.055  0.095  0.038 -0.047  0.056 -0.559
+
+
+ESTIMATED MARGINAL TRENDS (msRT by Condition)
+---------------------------------------- 
+ type          msRT_z.trend     SE  df t.ratio p.value
+ no_switch           0.0433 0.0836 431   0.518  0.6046
+ uncued_switch      -0.0607 0.0897 459  -0.676  0.4993
+ cued_switch         0.0369 0.0766 448   0.482  0.6301
+
+Degrees-of-freedom method: satterthwaite 
+
+
+R-SQUARED ESTIMATES
+---------------------------------------- 
+            R2m       R2c
+[1,] 0.01996175 0.1102781
+
+
+STANDARDIZED PARAMETERS
+---------------------------------------- 
+# Standardization method: refit
+
+Parameter      | Std. Coef. |        95% CI
+-------------------------------------------
+(Intercept)    |       0.04 | [-0.13, 0.20]
+msRT z         |   6.51e-03 | [-0.10, 0.11]
+type1          |  -1.27e-03 | [-0.12, 0.12]
+type2          |       0.17 | [ 0.04, 0.30]
+sn n           |      -0.02 | [-0.11, 0.07]
+msRT z × type1 |       0.04 | [-0.09, 0.16]
+msRT z × type2 |      -0.07 | [-0.20, 0.07]

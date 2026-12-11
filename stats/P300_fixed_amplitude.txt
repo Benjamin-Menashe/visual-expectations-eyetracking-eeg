@@ -1,0 +1,60 @@
+Model Results: P300_fixed_amplitude 
+Generated: 2026-10-06 11:48 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: p300_fix_amp ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 7898.4
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.7575 -0.6298 -0.0010  0.5983  3.8916 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  13.93    3.733  
+ Residual             144.42   12.018  
+Number of obs: 1008, groups:  PID, 20
+
+Fixed effects:
+                  Estimate Std. Error     df t value Pr(>|t|)   
+(Intercept)           4.63       1.46 110.91    3.17    0.002 **
+typeuncued_switch     2.48       0.94 985.49    2.63    0.009 **
+typecued_switch      -0.04       0.92 986.32   -0.05    0.963   
+sn_n                  0.03       0.50 999.55    0.05    0.959   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.322              
+typcd_swtch -0.328  0.498       
+sn_n        -0.682  0.017  0.007
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 336
+ uncued_switch 317
+   cued_switch 355
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean   SE    df lower.CL upper.CL
+     no_switch   4.68 1.07 33.21     2.51     6.85
+ uncued_switch   7.16 1.08 35.00     4.96     9.36
+   cued_switch   4.64 1.06 31.75     2.48     6.79
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate   SE     df t.value p.value
+   no_switch - uncued_switch    -2.48 0.94 985.49   -2.63   0.023
+     no_switch - cued_switch     0.04 0.92 986.32    0.05   0.999
+ uncued_switch - cued_switch     2.52 0.93 987.58    2.71   0.019

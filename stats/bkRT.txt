@@ -1,0 +1,60 @@
+Model Results: bkRT 
+Generated: 2026-09-27 07:24 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: bkRT ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 3601.2
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-2.59672 -0.66980 -0.00089  0.63626  3.01527 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept) 3390     58.22   
+ Residual             6384     79.90   
+Number of obs: 310, groups:  PID, 16
+
+Fixed effects:
+                  Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)         401.01      21.33  49.07   18.80   <2e-16 ***
+typeuncued_switch    17.93      11.81 295.71    1.52    0.130    
+typecued_switch      -9.92      11.57 295.07   -0.86    0.392    
+sn_n                 -3.45       5.82 296.81   -0.59    0.554    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.316              
+typcd_swtch -0.332  0.565       
+sn_n        -0.574  0.015  0.008
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch  87
+ uncued_switch 106
+   cued_switch 117
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean    SE    df lower.CL upper.CL
+     no_switch 393.78 17.47 23.16   357.65   429.90
+ uncued_switch 411.71 17.02 20.87   376.29   447.12
+   cued_switch 383.85 16.66 19.39   349.03   418.67
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate    SE     df t.value p.value
+   no_switch - uncued_switch   -17.93 11.81 295.71   -1.52   0.284
+     no_switch - cued_switch     9.92 11.57 295.07    0.86   0.668
+ uncued_switch - cued_switch    27.85 10.91 294.60    2.55   0.030

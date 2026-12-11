@@ -1,0 +1,60 @@
+Model Results: pupil_lat 
+Generated: 2026-10-06 11:43 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: pupil_lat ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 21822.4
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-2.0752 -0.8947 -0.1237  0.9644  1.6805 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  4958     70.41  
+ Residual             50987    225.80  
+Number of obs: 1594, groups:  PID, 28
+
+Fixed effects:
+                  Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)         695.89      21.23  106.85   32.77   <2e-16 ***
+typeuncued_switch    40.19      13.74 1561.54    2.93    0.003 ** 
+typecued_switch      36.60      13.88 1563.51    2.64    0.008 ** 
+sn_n                 -0.90       6.86 1568.88   -0.13    0.896    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.310              
+typcd_swtch -0.309  0.483       
+sn_n        -0.630 -0.008 -0.006
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 556
+ uncued_switch 528
+   cued_switch 510
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean    SE    df lower.CL upper.CL
+     no_switch 694.12 16.49 39.28   660.77   727.47
+ uncued_switch 734.31 16.63 40.69   700.71   767.91
+   cued_switch 730.72 16.74 41.75   696.93   764.50
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate    SE      df t.value p.value
+   no_switch - uncued_switch   -40.19 13.74 1561.54   -2.93   0.010
+     no_switch - cued_switch   -36.60 13.88 1563.51   -2.64   0.023
+ uncued_switch - cued_switch     3.59 14.05 1562.67    0.26   0.965

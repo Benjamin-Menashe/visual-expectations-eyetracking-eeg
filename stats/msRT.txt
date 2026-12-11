@@ -1,0 +1,60 @@
+Model Results: msRT 
+Generated: 2026-09-27 07:24 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: msRT ~ type + sn_n + (1 | PID)
+   Data: df
+
+REML criterion at convergence: 11639.5
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-2.6780 -0.7826  0.0287  0.7260  2.4135 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept)  3249     57     
+ Residual             11229    106     
+Number of obs: 954, groups:  PID, 26
+
+Fixed effects:
+                  Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)         421.12      15.15  68.06   27.79   <2e-16 ***
+typeuncued_switch    23.76       8.47 929.18    2.80    0.005 ** 
+typecued_switch      -0.09       8.39 928.13   -0.01    0.991    
+sn_n                 -4.24       4.18 930.88   -1.01    0.311    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_ typcd_
+typncd_swtc -0.260              
+typcd_swtch -0.269  0.486       
+sn_n        -0.549 -0.010 -0.003
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type   N
+     no_switch 334
+ uncued_switch 306
+   cued_switch 314
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean    SE    df lower.CL upper.CL
+     no_switch 412.64 12.67 33.72   386.89   438.39
+ uncued_switch 436.40 12.81 35.19   410.41   462.39
+   cued_switch 412.55 12.73 34.39   386.70   438.40
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate   SE     df t.value p.value
+   no_switch - uncued_switch   -23.76 8.47 929.18   -2.80   0.014
+     no_switch - cued_switch     0.09 8.39 928.13    0.01   1.000
+ uncued_switch - cued_switch    23.85 8.55 926.80    2.79   0.015

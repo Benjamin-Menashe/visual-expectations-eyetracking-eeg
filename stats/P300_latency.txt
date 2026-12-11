@@ -1,0 +1,58 @@
+Model Results: P300_latency 
+Generated: 2026-10-06 11:54 
+============================================================ 
+
+MODEL SUMMARY
+---------------------------------------- 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: p300_lat ~ type + (1 | PID)
+   Data: lat_df
+
+REML criterion at convergence: 629.5
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-1.93958 -0.35143 -0.02926  0.49883  2.19609 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ PID      (Intercept) 2909     53.94   
+ Residual             1712     41.38   
+Number of obs: 60, groups:  PID, 20
+
+Fixed effects:
+                  Estimate Std. Error     df t value Pr(>|t|)    
+(Intercept)         336.30      15.20  31.80   22.12   <2e-16 ***
+typeuncued_switch    59.70      13.08  38.00    4.56   <2e-16 ***
+typecued_switch      41.30      13.08  38.00    3.16    0.003 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) typnc_
+typncd_swtc -0.430       
+typcd_swtch -0.430  0.500
+
+
+N (VALID TRIALS) PER CONDITION
+---------------------------------------- 
+          type  N
+     no_switch 20
+ uncued_switch 20
+   cued_switch 20
+
+
+ESTIMATED MARGINAL MEANS
+---------------------------------------- 
+          type emmean   SE   df lower.CL upper.CL
+     no_switch  336.3 15.2 31.8   305.33   367.27
+ uncued_switch  396.0 15.2 31.8   365.03   426.97
+   cued_switch  377.6 15.2 31.8   346.63   408.57
+
+
+PAIRWISE CONTRASTS (Tukey-adjusted)
+---------------------------------------- 
+                    contrast estimate    SE df t.value p.value
+   no_switch - uncued_switch    -59.7 13.08 38   -4.56   0.000
+     no_switch - cued_switch    -41.3 13.08 38   -3.16   0.009
+ uncued_switch - cued_switch     18.4 13.08 38    1.41   0.348

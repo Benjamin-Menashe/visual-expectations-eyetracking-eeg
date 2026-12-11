@@ -1,0 +1,56 @@
+DATAFRAMES CODEBOOK
+===================
+This codebook documents the anonymized datasets included in this repository
+(left-eye eye-tracking and C3/C4 EEG; raw recordings and demographic metadata excluded).
+
+COMMON VARIABLES (Trial and Participant Identifiers)
+----------------------------------------------------
+time: Experiment time (s).
+obsi, PID: Participant index and anonymized participant ID.
+SD_format: Target shape format ("stars" or "squares").
+list: Counterbalancing order (1 = regular 1-2-3, 2 = reverse 3-2-1).
+trial_ID: Unique trial identifier (PID_sn_n_trial_n).
+exp: Experiment block identifier.
+response: Number of targets reported in block (true counts: 1=49, 2=45, 3=53).
+sn_n, trial_n, trial_n_in_sn: Session number, cumulative trial index, trial index in session.
+cmnt: Stimulus shape presented.
+gx, type: Condition code / label ("switch", "cued_switch", "no_switch", "other").
+pgoodet: Proportion/percentage of trial with valid eye-tracking samples.
+
+
+DATAFRAMES
+----------
+
+1. EEG Trial-level ERP Data: EEG_data/SD_EEG_C3C4_clean.csv
+Contains common trial/participant identifiers plus individualized-peak ERP amplitudes
+(mean +/-25 ms around subject-condition peak, baseline-corrected -100 to 0 ms) and latencies:
+- p300_amp [R]: P300 amplitude (uV) on C3/C4 average, search window 250-550 ms.
+- p300_fix_amp [R]: P300 amplitude (uV) in fixed window (350-400 ms) on C3/C4 average.
+- p300_lat [R]: P300 peak latency (ms) per PID x condition.
+- n1_amp, p2_amp, n2_amp, *_fix_amp, n1_lat, p2_lat, n2_lat: Earlier components (excluded from main LME).
+
+2. EEG Epoch Data: EEG_data/SD_EEG_Epoch_clean.zip (contains SD_EEG_Epoch_clean.csv)
+500 Hz continuous epoch data (-100 to 1000 ms relative to stimulus onset):
+- PID, sn_n, trial_ID, type, time_ms, C3, C4, C3C4.
+
+3. Eye-tracking Trial-level Microsaccade/Blink Data: ET_data/SD_leye_msbk200to600_clean.csv
+Contains common trial/participant identifiers plus:
+- msRT, mshit: Latency (ms) and binary hit indicator for first microsaccade (200-600 ms).
+- bkRT, bkhit: Latency (ms) and binary hit indicator for first blink (200-600 ms).
+- msbkRT, is_msbk: Latency (ms) to first oculomotor event (min of msRT and bkRT) and event type.
+- sacamp, sacvel, sacvig, sacang: Microsaccade kinematic properties.
+
+4. Eye-tracking Trial-level Pupil Data: ET_data/SD_leye_pupil500to1000_clean.csv
+Contains common trial/participant identifiers plus:
+- bk_during_trial, bk_pre_pupil_max: Blink indicators.
+- pupil_max, pupil_maxp: Peak smoothed pupil size (absolute and % change from -100 to 0 ms baseline, 400-1000 ms).
+- pupil_lat: Time (ms) of peak pupil dilation (400-1000 ms).
+- pupil_pct: Mean pupil % change over 750-1000 ms window.
+
+5. Eye-tracking Epoch Data (Microsaccade/Blink): ET_data/SD_leye_msbkEpoch_clean.zip (contains SD_leye_msbkEpoch_clean.csv)
+500 Hz binary and imputed event time-courses (-100 to 1000 ms):
+- PID, sn_n, trial_ID, type, time_ms, ms, ms_imp, bk, bk_imp.
+
+6. Eye-tracking Epoch Data (Pupil): ET_data/SD_leye_pupilEpoch_clean.zip (contains SD_leye_pupilEpoch_clean.csv)
+500 Hz pupil size time-courses (-100 to 1000 ms):
+- PID, sn_n, trial_ID, type, time_ms, size, size_imp.
